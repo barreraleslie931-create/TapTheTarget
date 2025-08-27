@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tap the Target</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #111;
+      font-family: sans-serif;
+      color: white;
+      text-align: center;
+    }
+    #scoreBoard {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+      z-index: 2;
+    }
+    #livesBoard {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 20px;
+      z-index: 2;
+    }
+    #target {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background-color: crimson;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="scoreBoard">Score: 0</div>
+  <div id="livesBoard">Lives: 3</div>
+  <div id="target"></div>
+
+  <script>
+    const target = document.getElementById('target');
+    const scoreBoard = document.getElementById('scoreBoard');
+    const livesBoard = document.getElementById('livesBoard');
+
+    let score = 0;
+    let lives = 3;
+    let targetTimeout;
+
+    function showTarget() {
+      const x = Math.random() * (window.innerWidth - 60);
+      const y = Math.random() * (window.innerHeight - 60);
+      target.style.left = `${x}px`;
+      target.style.top = `${y}px`;
+      target.style.display = 'block';
+
+      clearTimeout(targetTimeout);
+      targetTimeout = setTimeout(() => {
+        target.style.display = 'none';
+        lives--;
+        livesBoard.textContent = `Lives: ${lives}`;
+        if (lives <= 0) {
+          alert("Game Over! Final Score: " + score);
+          document.location.reload();
+        } else {
+          setTimeout(showTarget, 500);
+        }
+      }, 1000); // 1 second to click
+    }
+
+    target.addEventListener('click', () => {
+      score++;
+      scoreBoard.textContent = `Score: ${score}`;
+      target.style.display = 'none';
+      clearTimeout(targetTimeout);
+      setTimeout(showTarget, 500);
+    });
+
+    showTarget();
+</script>
+
+  </script>
+</body>
+</html>
